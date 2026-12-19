@@ -100,22 +100,36 @@ def build_web(site_url: str = 'https://mochi-wash.vercel.app') -> dict:
     og_path = DIST / 'og.jpg'
     make_og_image(ROOT / 'Mochi-Wash.png', og_path)
 
+    # Cloudflare Pages headers (ignored by Vercel, which reads vercel.json)
+    (DIST / '_headers').write_text(
+        '/assets/*\n'
+        '  Cache-Control: public, max-age=31536000, immutable\n'
+        '/og.jpg\n'
+        '  Cache-Control: public, max-age=86400, stale-while-revalidate=604800\n'
+        '/index.html\n'
+        '  Cache-Control: public, max-age=0, must-revalidate\n'
+        '/*\n'
+        '  X-Content-Type-Options: nosniff\n'
+        '  Referrer-Policy: strict-origin-when-cross-origin\n',
+        encoding='utf8',
+    )
+
     # Build index.html with Open Graph / Twitter Card tags and lazy asset URLs
     og_url = f'{site_url}/og.jpg'
     meta = f'''
-<meta name="description" content="Wash away thick mud, foam and rinse stains, and reveal 326 cozy illustrated rugs—or weave your own photo into a rug—right in your browser.">
+<meta name="description" content="Wash away mud, reveal a cat, or bury your own photo. 326 rugs. No login. No ads. Sound on.">
 <link rel="canonical" href="{site_url}/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{site_url}/">
-<meta property="og:title" content="Mochi Wash · Rug Reveal">
-<meta property="og:description" content="There is a calico cat taking a yuzu bath under all this mud. Realistic mud, foam, fibres and drain foley—326 rugs + photo upload.">
+<meta property="og:title" content="Mochi Wash — Muddy rugs. Real foam. 326 designs.">
+<meta property="og:description" content="Wash away mud, reveal a cat, or bury your own photo. No login. No ads. Sound on.">
 <meta property="og:image" content="{og_url}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mochi Wash rug cleaning browser game revealing a calico cat in a yuzu bath under dark mud">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mochi Wash · Rug Reveal">
-<meta name="twitter:description" content="There is a calico cat taking a yuzu bath under all this mud. Play in your browser—326 rugs, sound on.">
+<meta name="twitter:title" content="Mochi Wash — Muddy rugs. Real foam. 326 designs.">
+<meta name="twitter:description" content="Wash away mud, reveal a cat, or bury your own photo. No login. No ads. Sound on.">
 <meta name="twitter:image" content="{og_url}">
 <link rel="preload" as="image" href="{plate_urls['yuzu']}" fetchpriority="high">
 <link rel="preload" as="image" href="{plate_urls['earth']}">
