@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#fff0de"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='34' r='24' fill='%23ffbf40' stroke='%2358353b' stroke-width='4'/%3E%3Cpath d='M32 14c6-12 18-8 20-2-6 8-14 8-20 2Z' fill='%2385c66c' stroke='%2358353b' stroke-width='3'/%3E%3Ccircle cx='24' cy='36' r='3' fill='%2358353b'/%3E%3Ccircle cx='40' cy='36' r='3' fill='%2358353b'/%3E%3Cpath d='M27 42q5 5 10 0' fill='none' stroke='%2358353b' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"><title>Mochi Wash · Rug Reveal</title><!--META-->
+<style>/*STYLE*/</style></head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+ <symbol id="shine" viewBox="0 0 24 24"><path d="M10 3c-.3 6.8-2.6 9-8 9.5 5.7.6 7.6 2.6 8 9.5.8-6.8 2.6-9.2 8-9.5C12.7 12 11 9.7 10 3Z"/><path d="M19 2v6m-3-3h6M19 17v4m-2-2h4"/></symbol>
+ <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6m-6 0a9 9 0 1 1 1.2 7"/></symbol>
+ <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+ <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+ <symbol id="fullscreen" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+ <symbol id="film" viewBox="0 0 24 24"><path d="M6 5v14l13-7Z" fill="currentColor"/></symbol>
+ <symbol id="layers" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+ <symbol id="lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6M10 7v6"/></symbol>
+ <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.7 2.7 0 1 1 4 2.3q-1.4.7-1.4 2.2M12 16.8v.1"/></symbol>
+ <symbol id="i-compare" viewBox="0 0 24 24"><path d="M12 2v20M8 5H4v14h4m8 0h4V5h-4"/></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="save" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+</defs></svg>
+<main id="stage" aria-label="Wash the rug" tabindex="0">
+ <canvas id="floor"></canvas><canvas id="fabric"></canvas><canvas id="effects"></canvas>
+</main>
+<div id="hud">
+ <header>
+  <div class="identity"><svg viewBox="0 0 68 60" aria-hidden="true"><g stroke="#58353b" stroke-width="2.9" stroke-linejoin="round">
+    <path d="M9 27Q6 3 15 11l11 7q8-2 16 0l10-8q9-7 7 17C78 62-8 63 9 27Z" fill="#fff8e7"/>
+    <path d="M11 26q-1-17 4-14l10 7q-1 8-14 7" fill="#ffbb61" stroke="none"/><path d="M45 18q8-8 11-7 3 2 1 15-11-1-12-8" fill="#846063" stroke="none"/>
+    <path d="M15 17l6 4-6 2m39-6-5 4 5 2" stroke="none" fill="#ff8b9c"/>
+    <g fill="#55313a" stroke="none"><ellipse cx="24" cy="31" rx="2.5" ry="3.7"/><ellipse cx="44" cy="31" rx="2.5" ry="3.7"/></g>
+    <path d="M30 36q1.4 4 4-.7 1.9 4.3 4 .7M33 33h2" stroke-width="2.2"/>
+    <g fill="#ff9f9c" stroke="none"><ellipse cx="17" cy="36" rx="4.6" ry="2.5"/><ellipse cx="51" cy="36" rx="4.6" ry="2.5"/></g>
+    <path d="M4 41q30 6 60 0l-4 11q-26 7-52 0Z" fill="#54c3b1"/><path d="M9 48q25 6 50 0" stroke="#c5ffdc" stroke-width="2"/>
+    <ellipse cx="19" cy="44" rx="6" ry="4.9" fill="#fffaf0"/><ellipse cx="49" cy="44" rx="6" ry="4.9" fill="#fffaf0"/>
+    <ellipse cx="34" cy="13" rx="10.3" ry="8.4" fill="#ffbf40"/><path d="M35 6q4-8 12-3-3 5-12 3Z" fill="#85c66c" stroke-width="1.9"/>
+    <path d="M28 12l3-2" stroke="#fff4bd" stroke-width="2.2"/>
+   </g></svg><span>Mochi <em>Wash</em></span></div>
+  <div class="progress plate"><svg><use href="#shine"/></svg><strong id="amount">0%</strong><div class="track"><div id="bar"></div></div><span id="status">Clean</span></div>
+  <div class="settings">
+   <label class="language"><select id="lang" aria-label="Language"><option value="en" lang="en">EN</option><option value="ja" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option></select></label>
+   <button id="shelf" title="Choose a rug" aria-label="Choose a rug"><svg><use href="#layers"/></svg></button>
+   <button id="audio" title="Sound on (M)" aria-label="Sound on" aria-pressed="true"><svg><use href="#speaker"/></svg></button>
+   <button id="reset" title="Start fully dirty (R)" aria-label="Start fully dirty"><svg><use href="#again"/></svg></button>
+   <button id="zoom" title="Inspect fibres (Z)" aria-label="Inspect fibres" aria-pressed="false"><svg><use href="#lens"/></svg></button>
+   <button id="full" title="Fullscreen (F)" aria-label="Fullscreen"><svg><use href="#fullscreen"/></svg></button>
+  </div>
+ </header>
+ <aside class="plate" id="tools" aria-label="Cleaning tools"></aside>
+ <aside class="plate" id="rugs" aria-label="Choose a rug"><h2>Rugs</h2>
+   <button id="upload" aria-label="Turn a photo into a rug" title="Turn a photo into a rug"><svg><use href="#plus"/></svg><span>Photo</span></button>
+ </aside>
+ <input type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif" hidden id="file">
+ <div class="bottom left"><button id="guide" class="light" aria-label="How to play"><svg><use href="#info"/></svg><span>How to play</span></button></div>
+ <div class="bottom right"><button id="watch" class="light" aria-label="Play demo"><svg><use href="#film"/></svg><span>Play demo</span></button></div>
+ <div id="tip" role="status" aria-live="polite"></div>
+ <section id="end" class="plate" hidden><b><svg><use href="#shine"/></svg>Restored!</b><button id="compare"><svg><use href="#i-compare"/></svg>Hold for before</button><button id="download" title="Save before and after" aria-label="Save before and after"><svg><use href="#save"/></svg></button><button id="next">Next rug <svg><use href="#i-next"/></svg></button></section>
+</div>
+<dialog id="help"><form method="dialog">
+ <button class="x" aria-label="Close"><svg><use href="#close"/></svg></button>
+ <h1>Find the pattern.</h1>
+ <p>Drag over the rug. Try one long stroke from the top all the way down to the drain.</p>
+ <div id="instructions"></div>
+ <p>Switch rugs or press <b>Reset</b> to start fully dirty. Tap <b>+</b> to weave a photo into a rug. It stays on your device.</p>
+ <p class="keys">1–6 tools · M sound · Z magnifier · R reset · H hide controls</p>
+ <button class="go">Back to the rug</button>
+</form></dialog>
+<div id="loading"><svg><use href="#shine"/></svg><span>Weaving the rug…</span></div>
+<script>window.plates=/*ASSETS*/{};</script><script>/*SOURCE*/</script>
+</body></html>

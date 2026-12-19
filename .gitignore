@@ -1,0 +1,7 @@
+# Local build/recording artifacts
+tools/__pycache__/
+*.pyc
+.vercel/
+.env*
+# Keep large demo videos local (upload directly to X, don't bloat git/deploys)
+*.mp4
